@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkLogin(); loadSettings();">
+
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <a href="index.html" class="menu">Dashboard</a>
+        <a href="users.html" class="menu">Users</a>
+        <a href="Reports.html" class="menu">Reports</a>
+        <a href="Promotion.html" class="menu">Promotions</a>
+        <a href="Settings.html" class="menu active">Settings</a>
+        <a href="#" class="menu" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>Settings</h1>
+        </div>
+
+        <div class="table-section">
+            <h3>Change Password</h3>
+            <input type="password" id="currentPass" placeholder="Current Password">
+            <input type="password" id="newPass" placeholder="New Password">
+            <input type="password" id="confirmPass" placeholder="Confirm New Password">
+            <button onclick="changePassword()">Change Password</button>
+            <p id="settingsMessage"></p>
+
+            <h3>Account Information</h3>
+            <p>Username: <span id="accountUsername"></span></p>
+            <p>Role: <span id="accountRole"></span></p>
+            <p>Status: <span id="accountStatus"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

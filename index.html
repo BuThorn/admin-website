@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkLogin(); loadDashboardCards(); loadPromotions();">
+
+    <!-- SIDEBAR -->
+      <div class="sidebar">
+          <h2>Admin</h2>
+          <a href="index.html" class="menu active">Dashboard</a>
+          <a href="users.html" class="menu">Users</a>
+          <a href="Reports.html" class="menu">Reports</a>
+          <a href="Promotion.html" class="menu">Promotions</a>        
+          <a href="Settings.html" class="menu">Settings</a>         
+           <a href="#" class="menu" onclick="logout()">Logout</a>
+      </div>
+
+
+     <!-- main -->
+      <div class="main">
+
+        <!-- MODERN HEADER -->
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="header-actions">
+                <button onclick="loadDashboardCards()" title="Refresh Data">🔄 Refresh</button>
+                <button onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙 Dark Mode</button>
+            </div>
+        </div>
+
+        <p>Role: <b id="userRole"></b></p>
+
+        <!-- DATE FILTER -->
+         <div class="filter">
+            <select id="quickFilter" onchange="applyQuickFilter()">
+                <option value="">-- Quick Filter ---</option>
+                <option value="today">Today</option>
+                <option value="week">This week</option>
+                <option value="month">This month</option>
+            </select>
+
+            <input type="date" id="startDate">
+            <input type="date" id="endDate">
+            <button onclick="applyCustomFilter()">Filter</button>
+
+         </div>
+
+         <!-- SECTION TITLE -->
+         <h2>Dashboard Overview</h2>
+
+         <!-- DASHBOARD CARDS -->
+          <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Users</h3>
+                <p id="cardUsers">0</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Report</h3>
+                <p id="cardReports">0</p>
+            </div>
+
+            <div class="card manager-only">
+                <div class="card-icon">💰</div>
+                <h3>Total Revenue</h3>
+                <p id="cardRevenue">$0</p>
+
+            </div>
+
+            <div class="card manager-only">
+                <div class="card-icon">💸</div>
+                <h3>Total Cost</h3>
+                <p id="cardCost">$0</p>
+            </div>
+
+            <div class="card manager-only">
+                <div class="card-icon">📈</div>
+                <h3>Total Profit</h3>
+                <p id="cardProfit">$0</p>
+            </div>
+
+            <div class="card manager-only">
+                <div class="card-icon">🎉</div>
+                <h3>Active Promotions</h3>
+                <p id="cardPromotions">0</p>
+
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Today Reports</h3>
+                <p id="cardToday">0</p>
+            </div>
+          </div>
+
+
+
+          <!-- PROMOTION MANAGEMENT SECTION -->
+          <div id="promoSection">
+          <h2>Promotion Management</h2>
+          <div class="table-section">
+
+              <h3 id="formTitle">Add / Edit Promotion</h3>
+
+              <div class="promo-form">
+                  <input type="text" id="promoName" placeholder="Promotion Name">
+                  <input type="number" id="promoDiscount" placeholder="Discount %">
+                  <input type="date" id="promoStart">
+                  <input type="date" id="promoEnd">
+                  <select id="promoStatus">
+                      <option value="Active">Active</option>
+                      <option value="Inactive">Inactive</option>
+                  </select>
+                  <button id="addPromoBtn" onclick="addPromotion()">➕ Add Promotion</button>
+                  <button id="exportPromoBtn" onclick="exportPromotionsExcel()">📥 Export Excel</button>
+              </div>
+              <p id="promoMessage" class="promo-empty" aria-live="polite"></p>
+
+              <hr>
+
+              <h3>Promotion List</h3>
+
+              <div class="promo-filters">
+                  <input type="text" id="searchInput" placeholder="Search promotions..." onkeyup="filterPromotions()">
+                  <select id="statusFilter" onchange="filterPromotions()">
+                      <option value="ALL">All Status</option>
+                      <option value="Active">Active</option>
+                      <option value="Inactive">Inactive</option>
+                      <option value="Expired">Expired</option>
+                  </select>
+              </div>
+
+              <table id="promotionTable">
+                  <tr>
+                      <th>Name</th>
+                      <th>Discount</th>
+                      <th>Start</th>
+                      <th>End</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                  </tr>
+              </table>
+
+          </div>
+          </div>
+
+
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

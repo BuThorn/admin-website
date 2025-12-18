@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkLogin(); loadReports();">
+
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <a href="index.html" class="menu active">Dashboard</a>
+        <a href="users.html" class="menu">Users</a>
+        <a href="reports.html" class="menu">Reports</a>
+        <a href="promotion.html" class="menu">Promotions</a>
+        <a href="#" class="menu" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>Reports Management</h1>
+        </div>
+
+        <div class="table-section">
+            <h3>Add New Report</h3>
+
+            <input type="date" id="reportDate">
+            <input type="text" id="reportName" placeholder="Report Name">
+            <input type="number" id="reportAmount" placeholder="Amount">
+            <input type="number" id="reportCost" placeholder="Cost">
+            <input type="number" id="reportRevenue" placeholder="Revenue">
+
+            <select id="reportStatus">
+                <option value="Pending">Pending</option>
+                <option value="Done">Done</option>
+            </select>
+
+            <button onclick="addReport()">Add Report</button>
+            <button onclick="exportReportsExcel()">📥 Export to Excel</button>
+            <button onclick="sendToTelegram()">📨 Send to Telegram</button>
+
+            <hr style="margin:15px 0;">
+
+            <h3>Reports List</h3>
+
+            <input type="date" id="filterDate" onchange="filterReports()">
+
+            <table id="reportTable">
+                 <th>Date</th>
+                 <th>Name</th>
+                 <th>Cost</th>
+                 <th>Revenue</th>
+                 <th>Profit</th>
+                 <th>Status</th>
+                 <th>Action</th>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
